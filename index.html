@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Análise de Dados - Empreendedores Locais</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📊 Dashboard de Análise de Dados</h1>
+                <p class="subtitle" id="empresaSubtitle">Carregando...</p>
+            </div>
+            <div class="user-info">
+                <div class="user-details">
+                    <span class="user-name" id="userName">-</span>
+                    <span class="user-role" id="userRole">-</span>
+                </div>
+                <button class="btn btn-logout" onclick="logout()">Sair</button>
+            </div>
+        </header>
+
+        <!-- Loading -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Carregando dados...</p>
+        </div>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard" id="mainDashboard" style="display: none;">
+            <!-- KPI Cards -->
+            <section class="kpi-section">
+                <div class="kpi-card">
+                    <div class="kpi-icon">�</div>
+                    <div class="kpi-content">
+                        <h3>Receita Total</h3>
+                        <p class="kpi-value" id="receitaTotal">R$ 0,00</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">�</div>
+                    <div class="kpi-content">
+                        <h3>Ticket Médio</h3>
+                        <p class="kpi-value" id="ticketMedio">R$ 0,00</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">�</div>
+                    <div class="kpi-content">
+                        <h3>Total de Registros</h3>
+                        <p class="kpi-value" id="totalRegistros">0</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">❌</div>
+                    <div class="kpi-content">
+                        <h3>Cancelamentos</h3>
+                        <p class="kpi-value" id="cancelamentos">R$ 0,00</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-container">
+                    <h3>� Evolução Semanal</h3>
+                    <canvas id="evolucaoSemanalChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>� Canais de Venda</h3>
+                    <canvas id="canaisChart"></canvas>
+                </div>
+            </section>
+
+            <section class="charts-section">
+                <div class="chart-container">
+                    <h3>� Formas de Pagamento</h3>
+                    <canvas id="pagamentoChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>� Serviços Mais Vendidos</h3>
+                    <canvas id="servicosChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Data Tables -->
+            <section class="tables-section">
+                <div class="table-container full-width">
+                    <h3>📋 Histórico de Transações</h3>
+                    <div class="table-controls">
+                        <input type="text" id="searchInput" placeholder="Buscar..." onkeyup="filterTable()">
+                        <button class="btn btn-small" onclick="exportCSV()">Exportar CSV</button>
+                    </div>
+                    <table class="data-table" id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Serviço/Produto</th>
+                                <th>Categoria</th>
+                                <th>Canal</th>
+                                <th>Valor (R$)</th>
+                                <th>Forma Pagamento</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 Projeto de Extensão - Análise de Dados V2 (288)</p>
+            <p>Patrick Lopes dos Santos | RA: 202406052912</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
